@@ -1,4 +1,4 @@
-// Christmas Globe Web 171226 v22. This file runs unchanged in the page.
+// Christmas Globe Web 171226 v23. This file runs unchanged in the page.
 globalThis.WishLock = (() => {
  const subtle=crypto.subtle, curve={name:'ECDH',namedCurve:'P-256'}
  const bytes=s=>new TextEncoder().encode(s)
