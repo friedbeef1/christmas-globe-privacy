@@ -1,4 +1,4 @@
-// Christmas Globe Web 171226 v6. This file runs unchanged in the page.
+// Christmas Globe Web 171226 v7. This file runs unchanged in the page.
 globalThis.WishLock = (() => {
  const subtle=crypto.subtle, curve={name:'ECDH',namedCurve:'P-256'}
  const bytes=s=>new TextEncoder().encode(s)
@@ -62,7 +62,7 @@ globalThis.WishLock = (() => {
    const {request,name,sender,group,zone,expected,pair}=data
    const {pub,priv,proof}=pair
    if(!priv||await fingerprint(pub,priv)!==proof)invalid()
-   const r=await send(op,{request,name,sender,group,zone,expected,pub,proof})
+   const r=await send(op,{request,name,sender,group,zone,expected,pub,proof,moderated:true})
    return {owner:r.owner+'.'+priv,join:r.join+'.'+pub,gift:r.gift+'.'+priv}
   }
   const [key,secret]=split(data.key)
@@ -76,6 +76,7 @@ globalThis.WishLock = (() => {
    payload={key,id,from,type,ornament,removePhoto}
    if(pub){
     if(!edit||!secret||secret!==(op==='add'?pub:edit))invalid()
+    payload.moderated=data.moderated===true
     payload.sealed=await seal(pub,data,edit)
    }else{
     if(secret||edit)invalid()
@@ -83,7 +84,7 @@ globalThis.WishLock = (() => {
    }
   }
   const v=await send(op,payload)
-  if(op!=='view')return v
+  if(op!=='view'&&op!=='review')return v
   if(!v.pub){if(secret)invalid();return v}
   if(!secret)invalid()
   if(v.role==='join'){
