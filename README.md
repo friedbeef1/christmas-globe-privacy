@@ -15,7 +15,7 @@ Check out this revision with LF line endings. Use Node.js 22 or later from the r
 
 The first command deterministically wraps the exact UTF-8 source in the script element used in the website. The second fetches only the public home page without credentials. It compares the revision header, the SHA-256 of the whole page and the embedded script bytes against this release. For an offline comparison of a saved original HTTP response body, run node verify.mjs --file path/to/response.html. A page saved by a browser after rendering may have changed. Future releases need their own manifest. The surrounding website and Worker are outside this component build.
 
-## Who can read a wish in Web 171226 v23?
+## Who can read a wish in Web 181226 v13?
 
 - **Private is the default.** On a new tree the writer can use their edit link, the organiser can review until the first claim, and the recipient can open the included wishes after the Christmas lock. Other contributors see a private ornament.
 - **Shared is optional.** Anyone with the full invitation can read a shared wish as soon as the service makes it available. Forwarding the invitation extends that access. Switching back to private or removing a wish cannot recall copies already read.
@@ -23,7 +23,9 @@ The first command deterministically wraps the exact UTF-8 source in the script e
 
 ## What to inspect
 
-In `wish-lock.js`, `generate` creates a P-256 key pair. The private key travels in the fragment of the organiser, recipient and recovery links. The invitation includes the public key and, for sharing-enabled trees, a separate group key derived using HKDF. Access identifiers go to the service. The key material stays in the browser during normal API requests. Link possession does not verify identity.
+In `wish-lock.js`, `generate` creates a P-256 key pair. For new trees the browser makes a 24-byte random organiser secret. The invitation and recipient get separate secrets derived with HKDF-SHA-256. Each link carries its secret after #. The browser sends a SHA-256 lookup value and an AES-GCM encrypted copy of the appropriate key material for each role. The role and lookup value are authenticated. The organiser and recipient can unlock the tree private key. The invitation unlocks only the public key and the shared-wish key.
+
+Check `tokens`, `envelopes` and `resolve`. The encrypted records alone cannot unlock wish text. Recovery, edit and older links can carry keys directly after #. The browser keeps those secrets out of normal website requests. Anyone receiving a complete link can use the access it grants. Link possession does not verify identity.
 
 Each writer has a random 256-bit edit secret. In `seal`, ephemeral P-256 ECDH and HKDF-SHA-256 derive a key for wrapping that secret. Private text is encrypted with the edit secret. A shared version uses a separate content key derived with a fresh salt. Only that version’s content key is wrapped for the group. The invitation alone cannot derive the edit secret or read later private versions. AES-GCM uses a fresh 96-bit nonce and authenticates the tree public key, signed name, type and ornament as additional data.
 
@@ -33,4 +35,4 @@ Signed names, tree metadata, shared thank-yous and older unencrypted wishes rema
 
 Use invented words with the local example. Check the Network panel while pressing the button. The example uses `generate`, `seal` and `open` locally. This check covers one response and the published component. Other scripts, a compromised device or a modified website could capture text or keys. This is not an independent security audit.
 
-The hosted site counts ten actions only if you opt in under Daily usage totals. The browser uses empty, same-origin requests. Our server sends daily totals to Google Analytics. There is no Google Analytics browser script. The local encryption example makes no analytics request. The page hash can verify client code. It cannot verify server behaviour.
+The hosted site counts ten types of actions by default. To opt out, turn off “Allow anonymous daily counts” in Help and settings or Privacy. The site also skips counting if Global Privacy Control or Do Not Track is on, or if browser storage is unavailable. The browser uses empty, same-origin requests. Our server sends daily totals to Google Analytics. There is no Google Analytics browser script. The local encryption example makes no analytics request. The page hash can verify client code. It cannot verify server behaviour.
