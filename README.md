@@ -19,6 +19,10 @@ Check out this revision with LF line endings. Use Node.js 22 or later from the r
 
 The first command deterministically wraps the exact UTF-8 source in the script element used in the website. The second fetches only the public home page without credentials. It compares the revision header, the SHA-256 of the whole page and the embedded script bytes against this release. For an offline comparison of a saved original HTTP response body, run node verify.mjs --file path/to/response.html. A page saved by a browser after rendering may have changed. Future releases need their own manifest. The surrounding website and Worker are outside this component build.
 
+### Why a browser response may differ
+
+The command checks the response it receives. During the v17 release check, the command matched the entire page. In a separate Chromium test, Cloudflare appended a Web Analytics script tag after the matching HTML. The site's Content Security Policy blocked the script in that test. A saved response with that extra tag will fail the full-page check, as it should. Inspect any difference before trusting a response. One matching fetch cannot prove what every browser receives.
+
 ## Who can read a wish in Web 181226 v17?
 
 - **Private is the default.** On a new tree the writer can use their edit link, the organiser can review until the first claim, and the recipient can open the included wishes after the Christmas lock. Other contributors see a private ornament.
