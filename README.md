@@ -6,32 +6,59 @@ The original verification code in this edition is available under the [MIT licen
 
 [How we protect your wishes and the local example](https://christmas.anyinkling.com/#privacy)
 
-Looking for the whole app? [friedbeef1/christmas-globe](https://github.com/friedbeef1/christmas-globe) is the open-source edition, with its own soundtrack and self-hosting configuration. The hashes here apply only to the website at christmas.anyinkling.com.
+## Check Christmas Globe · Web · 191226 v18
 
-This repository is limited to the encryption component and its verification. It contains the unminified browser code for creating keys, encrypting, reading and preparing API requests. The page embeds this file unchanged. No bundler, dependencies, account or gift link are needed.
+**What is private?** On a new personal tree, the words of a private wish are encrypted before upload. Database access alone does not give the operator the keys to read those words. The writer, the organiser before claim and the person who claims the recipient link can read them. The organiser can keep a copy. Names, tree titles, ornament choices, dates, link identifiers and posted thank-yous remain visible to the service. Group links have a different audience.
 
-## Reproduce and compare
+**Try it without signing in.** Open [How we protect your wishes](https://christmas.anyinkling.com/#privacy) and use made-up words under “Try it here”. Open the Network panel before pressing the encryption button. No request is needed to encrypt or decode the example. This tests the local example only.
 
-Check out this revision with LF line endings. Use Node.js 22 or later from the repository directory.
+### Check the public site
 
-    node verify.mjs --build
-    node verify.mjs
+Use Node.js 22.13 or later, Git and LF line endings. Only use the public homepage. Never give a checker, AI tool or issue tracker your private tree URL, keys or messages.
 
-The first command deterministically wraps the exact UTF-8 source in the script element used in the website. The second fetches only the public home page without credentials. It compares the revision header, the SHA-256 of the whole page and the embedded script bytes against this release. For an offline comparison of a saved original HTTP response body, run node verify.mjs --file path/to/response.html. A page saved by a browser after rendering may have changed. Future releases need their own manifest. The surrounding website and Worker are outside this component build.
+```sh
+git clone https://github.com/friedbeef1/christmas-globe-privacy.git
+cd christmas-globe-privacy
+node verify.mjs
+```
 
-### Why a browser response may differ
+No packages or account needed. The command checks the public revision, response headers, complete SHA-256 digest and embedded encryption code. See [the manifest](release.json) and [the verifier](verify.mjs). Run `node verify.mjs --build` to produce the encryption script element by itself.
 
-The command checks the response it receives. During the v17 release check, the command matched the entire page. In a separate Chromium test, Cloudflare appended a Web Analytics script tag after the matching HTML. The site's Content Security Policy blocked the script in that test. A saved response with that extra tag will fail the full-page check, as it should. Inspect any difference before trusting a response. One matching fetch cannot prove what every browser receives.
+### Check a saved response offline
 
-## Who can read a wish in Web 181226 v17?
+Download [check.html](check.html) using GitHub’s **Download raw file** control, open it locally and select the unmodified response body from the public homepage. Or run `node verify.mjs --file public-response.html`. These checks cover file bytes only. A browser’s Save Page command can change the bytes. To capture a direct download use `curl -fsS https://christmas.anyinkling.com/ -o public-response.html`.
 
-- **Private is the default.** On a new tree the writer can use their edit link, the organiser can review until the first claim, and the recipient can open the included wishes after the Christmas lock. Other contributors see a private ornament.
+### Rebuild the full browser page
+
+Use [the pinned source](https://github.com/friedbeef1/christmas-globe/tree/e9012ea8c295190bd2df839d2db6766612361fa8) in a clean directory.
+
+```sh
+git clone https://github.com/friedbeef1/christmas-globe.git
+cd christmas-globe
+git checkout --detach e9012ea8c295190bd2df839d2db6766612361fa8
+npm ci --ignore-scripts
+curl -fsS https://christmas.anyinkling.com/ -o public-response.html
+node build.cjs --verify public-response.html
+```
+
+The build takes only the base64 music from the already hash-checked response. It independently builds all executable browser code and markup from source, then compares the complete page. The original soundtrack is excluded from the repository. The default self-hosted build uses its own music and settings.
+
+### What matched on 19 December 2026
+
+The direct download and the rebuilt page matched. A separate Chromium response contained the same bytes followed by an extra 367 bytes for Cloudflare Insights. Chromium blocked the external script under the enforced Content Security Policy. **That response fails the strict full-page comparison.** The verifier never strips additions. A mismatch can also mean the site has moved to a newer release. Check the version and investigate before relying on the result.
+
+A match says what one response contained. It cannot establish what another browser received, prove server behaviour, or prevent someone with control of future code from changing the page and capturing secrets. These repositories are maintained by the site author. They enable independent inspection and do not constitute a third-party audit. Save or pin a reviewed commit for future comparison.
+
+## Who can read a wish?
+
+- **Group tree.** The organiser can review and remove wishes. Anyone holding the group link can read included wishes once the group opens. The group can open immediately or on Christmas Day.
+- **Personal tree.** Private is the default. On a new personal tree the writer can use their edit link, the organiser can review until the first claim, and the recipient can open the included wishes after the Christmas lock. Other contributors see a private ornament.
 - **Shared is optional.** Anyone with the full invitation can read a shared wish as soon as the service makes it available. Forwarding the invitation extends that access. Switching back to private or removing a wish cannot recall copies already read.
-- **Review is optional.** The organiser can read and remove a wish without changing its words. Approval starts off. With approval on, a change to a wish needs fresh approval. If there are signed wishes and none are approved, claiming waits. If some are approved, claiming closes review and excludes the rest. Earlier trees may have different permissions.
+- **Prior approval is optional.** The organiser can read and remove a wish without changing its words. Approval starts off. With approval on, a change to a wish needs fresh approval. If there are signed wishes and none are approved, claiming waits. If some are approved, claiming closes review and excludes the rest. Earlier trees may have different permissions.
 
 ## What to inspect
 
-In `wish-lock.js`, `generate` creates a P-256 key pair. For new trees the browser makes a 24-byte random organiser secret. The invitation and recipient get separate secrets derived with HKDF-SHA-256. Each link carries its secret after #. The browser sends a SHA-256 lookup value and an AES-GCM encrypted copy of the appropriate key material for each role. The role and lookup value are authenticated. The organiser and recipient can unlock the tree private key. The invitation unlocks only the public key and the shared-wish key.
+In `wish-lock.js`, `generate` creates a P-256 key pair. For new trees the browser makes a 24-byte random organiser secret. A personal tree’s invitation and recipient get separate secrets derived with HKDF-SHA-256. Each link carries its secret after #. The browser sends a SHA-256 lookup value and an AES-GCM encrypted copy of the appropriate key material for each role. The role and lookup value are authenticated. The organiser and recipient can unlock the tree private key. The invitation unlocks only the public key and the shared-wish key.
 
 Check `tokens`, `envelopes` and `resolve`. The encrypted records alone cannot unlock wish text. Recovery, edit and older links can carry keys directly after #. The browser keeps those secrets out of normal website requests. Anyone receiving a complete link can use the access it grants. Link possession does not verify identity.
 

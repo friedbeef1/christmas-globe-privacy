@@ -1,6 +1,7 @@
 {
-  "edition": "Christmas Globe · Web · 181226 v17",
-  "revision": "65a6f95e6bbd15a58b3e8083028f59082e42c4ac",
-  "script": "1b6f2051d3d6c817ec1f9b27349efb7311010d737b210c538ac7b2d31e657968",
-  "html": "f716eaa451e7995054e7210d4c480db2a4fec3a16eef7486868595d6bb050459"
+  "edition": "Christmas Globe · Web · 191226 v18",
+  "revision": "024cfbe81986da306318f6c67d5a5a291739369b",
+  "script": "dae1b81f29195dd630b4710b4908da6ba0895d1be55f2936c34db98441fc0f5c",
+  "html": "83e1c61bdd15aa653abf6f245521307c3773c5c3f2bbd6c04de8f493c2039e1a",
+  "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 }

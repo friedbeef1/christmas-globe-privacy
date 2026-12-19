@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a Christmas Globe page offline</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at top,#284d62,#061729);min-height:100vh;color:#fffaed;font:18px/1.55 sans-serif}
+main{width:min(92%,36em);margin:auto;padding:8vh 0}small{letter-spacing:.12em;color:#ffda92}h1{font:2.4em/1.05 Georgia,serif;margin:.5em 0}
+input{display:block;max-width:100%;margin:1em 0;font-size:1em}input::file-selector-button{background:#ffe4ad;border:0;border-radius:2em;padding:.85em 1.4em;cursor:pointer;color:#173744;font:inherit}
+code{display:block;overflow-wrap:anywhere;font-size:.85em}output{display:block;color:#ffda92;font-weight:bold}
+</style></head><body><main>
+<small>CHRISTMAS GLOBE · WEB · 191226 v18</small>
+<h1>Does this page match?</h1>
+<p>Choose the original HTML response from the public homepage. Never use a private tree or a page saved after rendering. This file runs offline. It reads the bytes locally and never executes the page.</p>
+<label>Public HTML response<input type="file" accept=".html,.htm" id="file"></label>
+<output id="result" role="status"></output>
+<p>Expected SHA-256<code id="expected">83e1c61bdd15aa653abf6f245521307c3773c5c3f2bbd6c04de8f493c2039e1a</code></p>
+<p>A match covers this file only. It cannot verify server behaviour, another visit or a future update. If the bytes differ, check the version and investigate before trusting the page.</p>
+<script>
+const choose=document.querySelector('#file'), result=document.querySelector('#result')
+choose.onchange=async()=>{
+ const file=choose.files[0]
+ result.textContent=''
+ if(!file)return
+ if(file.size>10000000){result.textContent='File too large for this release.';return}
+ try{
+  const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+  if(choose.files[0]!==file)return
+  const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+  result.textContent=hex===document.querySelector('#expected').textContent?'Exact match for Web 191226 v18.':'Different bytes. This file is unverified.'
+  const code=document.createElement('code')
+  code.textContent=hex
+  result.append(code)
+ }catch{result.textContent='Could not check this file. Use the Node verifier.'}
+}
+</script></main></body></html>
