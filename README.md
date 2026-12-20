@@ -6,9 +6,11 @@ The original verification code in this edition is available under the [MIT licen
 
 [How we protect your wishes and the local example](https://christmas.anyinkling.com/#privacy)
 
-## Check Little Lights · Web · 191226 v27
+## Check Little Lights · Web · 201226 v5
 
 **What is private?** On a new personal tree, the words of a private wish are encrypted before upload. Database access alone does not give the operator the keys to read those words. The writer, the organiser and the person who claims the recipient link can read them. The organiser can keep a copy. Names, tree titles, ornament choices, dates, link identifiers and posted thank-yous remain visible to the service. Group links have a different audience.
+
+The three optional Little Lights wishes are built into the page. When the organiser rewrites one, the browser encrypts the new words and signs the wish with the organiser’s name.
 
 **Try it without signing in.** Open [How we protect your wishes](https://christmas.anyinkling.com/#privacy) and use made-up words under “Try it here”. Open the Network panel before pressing the encryption button. No request is needed to encrypt or decode the example. This tests the local example only.
 
@@ -68,4 +70,4 @@ Signed names, tree metadata, shared thank-yous and older unencrypted wishes rema
 
 Use invented words with the local example. Check the Network panel while pressing the button. The example uses `generate`, `seal` and `open` locally. This check covers one response and the published component. Other scripts, a compromised device or a modified website could capture text or keys. This is not an independent security audit.
 
-The hosted site counts ten types of actions by default. To opt out, turn off “Allow anonymous daily counts” in Help and settings or Privacy. The site also skips counting if Global Privacy Control or Do Not Track is on, or if browser storage is unavailable. The browser uses empty, same-origin requests. Our server sends daily totals to Google Analytics. There is no Google Analytics browser script. The local encryption example makes no analytics request. The page hash can verify client code. It cannot verify server behaviour.
+The hosted site counts sixteen types of actions by default. To opt out, turn off “Allow anonymous daily counts” in Help and settings or Privacy. The site also skips counting if Global Privacy Control or Do Not Track is on, or if browser storage is unavailable. The browser uses empty, same-origin requests. Our server sends daily totals to Google Analytics. There is no Google Analytics browser script. The local encryption example makes no analytics request. The page hash can verify client code. It cannot verify server behaviour.
