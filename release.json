@@ -1,7 +1,7 @@
 {
-  "edition": "Little Lights \u00b7 Web \u00b7 231226 v1",
-  "revision": "771a1bfe5ca0a304dbf9e2fe94b966ba9cc98a9c",
+  "edition": "Little Lights \u00b7 Web \u00b7 231226 v4",
+  "revision": "8f46d69d0d1896a4129c890d26b7b32ffb5e483b",
   "script": "038023d6e7074b3d720c5f493528f03186c4cb8fd185d2d323e517512c186edf",
-  "html": "b68aa29b76450f88dffbf3315f9b64a580dd4de4b3d9893e37efaebe901dd338",
+  "html": "0863ae7ac7dc11d8e3bf20b72937160d42915e87c8f57167b932c67b796c54f3",
   "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 }
