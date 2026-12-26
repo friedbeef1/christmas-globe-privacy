@@ -6,7 +6,7 @@ The original verification code in this edition is available under the [MIT licen
 
 [How we protect your wishes and the local example](https://christmas.anyinkling.com/#privacy)
 
-## Check Little Lights · Web · 231226 v4
+## Check Little Lights · Web · 251226 v1
 
 **What is private?** On a new personal tree, the words of a private wish are encrypted before upload. Database access alone does not give the operator the keys to read those words. The writer, the organiser and the person who claims the recipient link can read them. The organiser can keep a copy. Names, tree titles, ornament choices, dates, link identifiers and posted thank-yous remain visible to the service. Group links have a different audience.
 
@@ -32,12 +32,12 @@ Download [check.html](check.html) using GitHub’s **Download raw file** control
 
 ### Rebuild the full browser page
 
-Use [the pinned source](https://github.com/friedbeef1/christmas-globe/tree/c4d3893ae01e4def44001ec456ce48500f6aa182) in a clean directory.
+Use [the pinned source](https://github.com/friedbeef1/christmas-globe/tree/fdf529e6c9dc5abee7936a552b36b3dce8dc8c87) in a clean directory.
 
 ```sh
 git clone https://github.com/friedbeef1/christmas-globe.git
 cd christmas-globe
-git checkout --detach c4d3893ae01e4def44001ec456ce48500f6aa182
+git checkout --detach fdf529e6c9dc5abee7936a552b36b3dce8dc8c87
 npm ci --ignore-scripts
 curl -fsS https://christmas.anyinkling.com/ -o public-response.html
 node build.cjs --verify public-response.html
